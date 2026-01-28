@@ -25,18 +25,15 @@ def create_app():
     # ------------------------------------------------
     # ✅ BONUS: Professional Logging Configuration
     # ------------------------------------------------
-    # Create logs directory if it doesn't exist
     if not os.path.exists('logs'):
         os.mkdir('logs')
         
-    # Rotate log files so they don't grow infinitely
     file_handler = RotatingFileHandler('logs/video_app.log', maxBytes=10240, backupCount=10)
     file_handler.setFormatter(logging.Formatter(
         '%(asctime)s %(levelname)s: %(message)s [in %(pathname)s:%(lineno)d]'
     ))
     file_handler.setLevel(logging.INFO)
     
-    # Add handler to app logger
     app.logger.addHandler(file_handler)
     app.logger.setLevel(logging.INFO)
     app.logger.info('🚀 Video App Startup')

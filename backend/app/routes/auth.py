@@ -12,11 +12,9 @@ auth_bp = Blueprint('auth', __name__)
 def signup():
     data = request.get_json()
     
-    # Basic Validation
     if not data or not data.get('email') or not data.get('password') or not data.get('name'):
         return jsonify({"error": "Missing required fields"}), 400
 
-    # Create User (hashing happens inside the model)
     user_id = User.create_user(data['name'], data['email'], data['password'])
     
     if not user_id:
@@ -28,7 +26,7 @@ def signup():
 # 2. LOGIN (With Rate Limiting)
 # ---------------------------------------------------------
 @auth_bp.route('/login', methods=['POST'])
-@limiter.limit("5 per minute")  # BONUS: Rate Limiting
+@limiter.limit("5 per minute") 
 def login():
     data = request.get_json()
     
@@ -42,7 +40,6 @@ def login():
         return jsonify({"error": "Invalid credentials"}), 401
 
     # Generate JWT Token
-    # identity stores the user ID string so we can fetch data later
     access_token = create_access_token(identity=str(user['_id']))
 
     current_app.logger.info(f"User Logged In: {user['email']}")

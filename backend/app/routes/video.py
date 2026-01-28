@@ -16,7 +16,6 @@ def dashboard():
     # Bonus: Pagination Logic
     page = request.args.get('page', 1, type=int)
     
-    # Fetch videos (Model already hides youtube_id)
     videos = Video.get_all_active(page=page, per_page=2)
     
     return jsonify({
@@ -41,13 +40,10 @@ def get_playback_token(video_id):
     if not video:
         return jsonify({"error": "Video not found"}), 404
         
-    # Generate signed token
     token = generate_playback_token(str(video['_id']))
 
     current_app.logger.info(f"Playback Token Issued - Video: {video_id} - User: {get_jwt_identity()}")
     
-    # Return the 'Stream URL' formatted with the token
-    # The frontend just needs to load this URL
     return jsonify({
         "stream_url": f"{request.host_url}video/{video_id}/stream?token={token}"
     }), 200
@@ -67,15 +63,12 @@ def stream_video(video_id):
     if not token or not verify_playback_token(token, video_id):
         return "<h1>403 Forbidden: Invalid or Expired Token</h1>", 403
 
-    # Fetch Real ID (Only allowed now)
     video = Video.get_by_id(video_id)
     if not video:
         return "Video not found", 404
         
     youtube_id = video['youtube_id']
     
-    # Return HTML Wrapper (Hides ID from JSON logic)
-    # This is "Option B" implemented via HTML abstraction
     html_content = f"""
     <!DOCTYPE html>
     <html>
@@ -101,7 +94,6 @@ def stream_video(video_id):
 def track_watch(video_id):
     current_user_id = get_jwt_identity()
     
-    # Log the view
     Analytics.log_view(current_user_id, video_id)
     
     return jsonify({"message": "View recorded"}), 200

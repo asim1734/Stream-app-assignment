@@ -7,13 +7,12 @@ class Video:
         videos = mongo.db.videos
         
         pipeline = [
-            {"$match": {"is_active": True}},  # Filter active first
-            {"$sample": {"size": per_page}}   # Get 2 random ones
+            {"$match": {"is_active": True}},  
+            {"$sample": {"size": per_page}}   
         ]
         
         cursor = videos.aggregate(pipeline)
         
-        # Convert cursor to list and serialize ObjectId
         video_list = []
         for vid in cursor:
             video_list.append({

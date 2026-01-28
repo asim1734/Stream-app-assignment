@@ -7,7 +7,7 @@ import { StatusBar } from 'expo-status-bar';
 export default function Dashboard() {
   const [videos, setVideos] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [refreshing, setRefreshing] = useState(false); // For Pull-to-Refresh
+  const [refreshing, setRefreshing] = useState(false); 
   const router = useRouter();
 
   useEffect(() => {

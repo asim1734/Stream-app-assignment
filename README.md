@@ -1,34 +1,82 @@
-# API-First Video App
+# 🚀 API-First Video App
 
-A React Native "Thin Client" application backed by a Flask + MongoDB API.
-Implements secure video streaming (Option B) where YouTube IDs are never exposed to the client.
+A professional "Thin Client" mobile application built with **React Native (Expo)** and a **Flask + MongoDB** backend. This project demonstrates strict separation of concerns, secure authentication, and advanced system design patterns.
 
-## 🚀 Features
-- **JWT Authentication** (Login, Signup, Me)
-- **Rate Limiting** on Login (5 attempts/min)
-- **Secure Video Playback**: Uses signed short-lived tokens.
-- **Thin Client Architecture**: No business logic in the app.
+## 🌟 Key Features
 
-## 🛠️ Setup (Local)
+### 🧱 Architecture (Core)
+* **Thin Client:** Mobile app contains **zero business logic**. [cite_start]It strictly renders API data[cite: 2].
+* [cite_start]**Secure Auth:** JWT-based Authentication with **Rate Limiting** (5 requests/min)[cite: 7, 10].
+* **Video Wrapper Strategy:** Implements **"Option B"** (Token Exchange). [cite_start]The app never sees raw YouTube IDs; it requests signed short-lived tokens for playback[cite: 9].
 
-### Backend
-1. Navigate to `backend/`
-2. Create virtual env: `python3 -m venv venv && source venv/bin/activate`
-3. Install dependencies: `pip install -r requirements.txt`
-4. Setup `.env` (use `.env.example` as a template).
-5. Seed Database: `python seed_db.py`
-6. Run Server: `python run.py`
+### 🏆 Bonus Features Implemented
+* [cite_start]**📊 Video Analytics:** Tracks user watch history via a "fire-and-forget" endpoint (`/video/<id>/watch`)[cite: 10].
+* [cite_start]**🔄 Pull-to-Refresh:** Dashboard supports pull-to-refresh, serving randomized content via MongoDB Aggregations[cite: 10].
+* [cite_start]**🛡️ Token Expiry Handling:** Global Axios interceptor automatically logs users out when sessions expire[cite: 10].
+* [cite_start]**📜 Professional Logging:** Structured file logging (`logs/video_app.log`) for debugging production issues[cite: 10].
+* **🎨 UI Polish:** Netflix-style **Dark Mode** interface.
 
-### Frontend (Mobile)
-1. Navigate to `frontend/`
-2. Install dependencies: `npm install`
-3. Update IP in `services/api.js` to your machine's IP.
-4. Run Expo: `npx expo start --tunnel`
-5. Scan with Expo Go app.
+---
 
-## 🐳 Docker Deployment
-To run the backend in a container:
-```bash
-cd backend
-docker build -t video-api .
-docker run -p 5000:5000 video-api
+## 🛠️ Tech Stack
+
+* **Frontend:** React Native (Expo), Axios, Expo SecureStore.
+* **Backend:** Python Flask, Flask-JWT-Extended, Flask-Limiter.
+* **Database:** MongoDB.
+* **DevOps:** Docker support included.
+
+---
+
+## 🚀 Setup Instructions
+
+### 1. Backend Setup
+The backend serves the API and handles all logic.
+
+1.  Navigate to the backend folder:
+    ```bash
+    cd backend
+    ```
+2.  Create and activate virtual environment:
+    ```bash
+    # Linux/Mac/WSL
+    python3 -m venv venv
+    source venv/bin/activate
+    ```
+3.  Install dependencies:
+    ```bash
+    pip install -r requirements.txt
+    ```
+4.  Configure Environment:
+    * Create a `.env` file (copy from `.env.example`).
+    * Ensure MongoDB is running locally or provide a URI.
+5.  **Seed the Database:**
+    ```bash
+    python seed_db.py
+    ```
+6.  Run the Server:
+    ```bash
+    python run.py
+    ```
+    *Server runs on `http://0.0.0.0:5000`*
+
+### 2. Frontend Setup (Mobile)
+Ensure your phone is on the same Wi-Fi as your computer.
+
+1.  Navigate to the frontend folder:
+    ```bash
+    cd frontend
+    ```
+2.  Install dependencies:
+    ```bash
+    npm install
+    ```
+3.  **Critical Configuration:**
+    * Open `services/api.js`.
+    * Update `API_URL` to your computer's local IP address (e.g., `http://192.168.1.XX:5000`).
+4.  Run Expo:
+    ```bash
+    npx expo start --tunnel
+    ```
+5.  Scan the QR code with the **Expo Go** app on your phone.
+
+---

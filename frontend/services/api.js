@@ -11,7 +11,6 @@ const api = axios.create({
   },
 });
 
-// 1. Request Interceptor (Existing)
 api.interceptors.request.use(async (config) => {
   const token = await SecureStore.getItemAsync('token');
   if (token) {
@@ -20,19 +19,14 @@ api.interceptors.request.use(async (config) => {
   return config;
 });
 
-// 2. ✅ NEW: Response Interceptor (Global Error Handling)
 api.interceptors.response.use(
-  (response) => response, // Return successful responses as is
+  (response) => response, 
   async (error) => {
-    // Check if error is 401 (Unauthorized) which means Token Expired or Invalid
     if (error.response && error.response.status === 401) {
       console.log("Session expired. Logging out...");
       
-      // Clear bad token
       await SecureStore.deleteItemAsync('token');
       
-      // Force user to Login Screen
-      // We use setTimeout to ensure navigation happens after current stack clears
       setTimeout(() => {
         router.replace('/'); 
       }, 100);
