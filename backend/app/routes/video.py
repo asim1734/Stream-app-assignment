@@ -2,6 +2,8 @@ from flask import Blueprint, request, jsonify, current_app
 from flask_jwt_extended import jwt_required
 from app.models.video import Video
 from app.utils.security import generate_playback_token, verify_playback_token
+from app.models.analytics import Analytics
+from flask_jwt_extended import get_jwt_identity
 
 video_bp = Blueprint('video', __name__)
 
@@ -88,3 +90,16 @@ def stream_video(video_id):
     </html>
     """
     return html_content, 200
+
+# ---------------------------------------------------------
+# 4. TRACK VIEW (Bonus Feature)
+# ---------------------------------------------------------
+@video_bp.route('/video/<video_id>/watch', methods=['POST'])
+@jwt_required()
+def track_watch(video_id):
+    current_user_id = get_jwt_identity()
+    
+    # Log the view
+    Analytics.log_view(current_user_id, video_id)
+    
+    return jsonify({"message": "View recorded"}), 200

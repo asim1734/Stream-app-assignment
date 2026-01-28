@@ -53,4 +53,8 @@ export const getVideoToken = async (videoId) => {
   return response.data;
 };
 
+export const trackVideoView = async (videoId) => {
+  return api.post(`/video/${videoId}/watch`);
+};
+
 export default api;

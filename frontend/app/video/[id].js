@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { View, ActivityIndicator, StyleSheet, Text } from 'react-native';
 import { useLocalSearchParams } from 'expo-router';
 import { WebView } from 'react-native-webview';
-import { getVideoToken } from '../../services/api';
+import { getVideoToken, trackVideoView} from '../../services/api';
 import { StatusBar } from 'expo-status-bar';
 
 export default function VideoPlayer() {
@@ -14,13 +14,13 @@ export default function VideoPlayer() {
     fetchStreamUrl();
   }, [id]);
 
-  const fetchStreamUrl = async () => {
+ const fetchStreamUrl = async () => {
     try {
-      // 1. Get the "Permission Slip" (Token) from backend
       const data = await getVideoToken(id);
-      
-      // 2. Set the URL (e.g., http://.../stream?token=xyz)
       setStreamUrl(data.stream_url);
+
+      trackVideoView(id).catch(err => console.log("Tracking failed", err));
+
     } catch (err) {
       setError("Unauthorized or Expired Token");
     }
