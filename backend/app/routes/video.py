@@ -43,6 +43,8 @@ def get_playback_token(video_id):
         
     # Generate signed token
     token = generate_playback_token(str(video['_id']))
+
+    current_app.logger.info(f"Playback Token Issued - Video: {video_id} - User: {get_jwt_identity()}")
     
     # Return the 'Stream URL' formatted with the token
     # The frontend just needs to load this URL

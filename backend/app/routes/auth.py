@@ -1,4 +1,4 @@
-from flask import Blueprint, request, jsonify
+from flask import Blueprint, request, jsonify, current_app
 from flask_jwt_extended import create_access_token, jwt_required, get_jwt_identity
 from app.models.user import User
 from app.extensions import limiter
@@ -44,6 +44,8 @@ def login():
     # Generate JWT Token
     # identity stores the user ID string so we can fetch data later
     access_token = create_access_token(identity=str(user['_id']))
+
+    current_app.logger.info(f"User Logged In: {user['email']}")
     
     return jsonify({
         "message": "Login successful",

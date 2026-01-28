@@ -6,10 +6,14 @@ class Video:
     def get_all_active(page=1, per_page=2):
         videos = mongo.db.videos
         
-        # Pagination Logic
-        skip = (page - 1) * per_page
-        cursor = videos.find({"is_active": True}).skip(skip).limit(per_page)
+        pipeline = [
+            {"$match": {"is_active": True}},  # Filter active first
+            {"$sample": {"size": per_page}}   # Get 2 random ones
+        ]
         
+        cursor = videos.aggregate(pipeline)
+        
+        # Convert cursor to list and serialize ObjectId
         video_list = []
         for vid in cursor:
             video_list.append({
